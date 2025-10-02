@@ -1,103 +1,241 @@
-import Image from "next/image";
+"use client";
+
+import { ProductCard } from "@/components/ProductCard/index";
+import { IProduct } from "@/types/product";
+
+const MOCK_PRODUCTS: IProduct[] = [
+  {
+    id: "1",
+    title: "Hometeam - Work Jacket",
+    imageUrl: "https://picsum.photos/seed/product1/800/600",
+    author: {
+      id: "1",
+      name: "Hannah Smith",
+      avatarUrl: "https://picsum.photos/seed/avatar1/100/100",
+      isPro: true,
+      membershipType: "pro",
+    },
+    stats: {
+      likes: 1,
+      views: 185,
+    },
+    tags: ["Branding", "Product Design"],
+  },
+  {
+    id: "2",
+    title: "Modern UI Design System",
+    imageUrl: "https://picsum.photos/seed/product2/800/600",
+    author: {
+      id: "2",
+      name: "John Doe",
+      avatarUrl: "https://picsum.photos/seed/avatar2/100/100",
+      isPro: false,
+      membershipType: "none",
+    },
+    stats: {
+      likes: 42,
+      views: 1250,
+    },
+    tags: ["Web Design", "Product Design"],
+  },
+  {
+    id: "3",
+    title: "Brand Identity - Coffee Shop",
+    imageUrl: "https://picsum.photos/seed/product3/800/600",
+    author: {
+      id: "3",
+      name: "Sarah Johnson",
+      avatarUrl: "https://picsum.photos/seed/avatar3/100/100",
+      isPro: true,
+      membershipType: "team",
+    },
+    stats: {
+      likes: 128,
+      views: 3420,
+    },
+    tags: ["Branding", "Illustration", "Typography"],
+  },
+  {
+    id: "4",
+    title: "Mobile App Redesign",
+    imageUrl: "https://picsum.photos/seed/product4/800/600",
+    author: {
+      id: "4",
+      name: "Mike Chen",
+      avatarUrl: "https://picsum.photos/seed/avatar4/100/100",
+      isPro: true,
+      membershipType: "pro",
+    },
+    stats: {
+      likes: 89,
+      views: 2100,
+    },
+    tags: ["Mobile", "Product Design"],
+  },
+  {
+    id: "5",
+    title: "E-commerce Dashboard",
+    imageUrl: "https://picsum.photos/seed/product5/800/600",
+    author: {
+      id: "5",
+      name: "Emma Wilson",
+      avatarUrl: "https://picsum.photos/seed/avatar5/100/100",
+      isPro: false,
+      membershipType: "none",
+    },
+    stats: {
+      likes: 56,
+      views: 890,
+    },
+    tags: ["Web Design", "Product Design"],
+  },
+  {
+    id: "6",
+    title: "Portfolio Website Design",
+    imageUrl: "https://picsum.photos/seed/product6/800/600",
+    author: {
+      id: "6",
+      name: "Alex Turner",
+      avatarUrl: "https://picsum.photos/seed/avatar6/100/100",
+      isPro: true,
+      membershipType: "team",
+    },
+    stats: {
+      likes: 234,
+      views: 5670,
+    },
+    tags: ["Web Design", "Typography", "Animation"],
+  },
+  {
+    id: "7",
+    title: "3D Animation Reel",
+    imageUrl: "https://picsum.photos/seed/product7/800/600",
+    author: {
+      id: "7",
+      name: "Lisa Anderson",
+      avatarUrl: "https://picsum.photos/seed/avatar7/100/100",
+      isPro: true,
+      membershipType: "pro",
+    },
+    stats: {
+      likes: 312,
+      views: 4890,
+    },
+    tags: ["Animation", "Illustration"],
+  },
+  {
+    id: "8",
+    title: "Print Magazine Layout",
+    imageUrl: "https://picsum.photos/seed/product8/800/600",
+    author: {
+      id: "8",
+      name: "David Brown",
+      avatarUrl: "https://picsum.photos/seed/avatar8/100/100",
+      isPro: false,
+      membershipType: "none",
+    },
+    stats: {
+      likes: 67,
+      views: 1340,
+    },
+    tags: ["Print", "Typography"],
+  },
+  {
+    id: "9",
+    title: "Logo Design Collection",
+    imageUrl: "https://picsum.photos/seed/product9/800/600",
+    author: {
+      id: "9",
+      name: "Maria Garcia",
+      avatarUrl: "https://picsum.photos/seed/avatar9/100/100",
+      isPro: true,
+      membershipType: "team",
+    },
+    stats: {
+      likes: 445,
+      views: 7820,
+    },
+    tags: ["Branding", "Illustration"],
+  },
+  {
+    id: "10",
+    title: "App Icon Set",
+    imageUrl: "https://picsum.photos/seed/product10/800/600",
+    author: {
+      id: "10",
+      name: "James Wilson",
+      avatarUrl: "https://picsum.photos/seed/avatar10/100/100",
+      isPro: true,
+      membershipType: "pro",
+    },
+    stats: {
+      likes: 198,
+      views: 3210,
+    },
+    tags: ["Mobile", "Product Design"],
+  },
+  {
+    id: "11",
+    title: "Social Media Campaign",
+    imageUrl: "https://picsum.photos/seed/product11/800/600",
+    author: {
+      id: "11",
+      name: "Sophia Martinez",
+      avatarUrl: "https://picsum.photos/seed/avatar11/100/100",
+      isPro: false,
+      membershipType: "none",
+    },
+    stats: {
+      likes: 89,
+      views: 1560,
+    },
+    tags: ["Branding", "Web Design"],
+  },
+  {
+    id: "12",
+    title: "Corporate Branding",
+    imageUrl: "https://picsum.photos/seed/product12/800/600",
+    author: {
+      id: "12",
+      name: "Daniel Lee",
+      avatarUrl: "https://picsum.photos/seed/avatar12/100/100",
+      isPro: true,
+      membershipType: "team",
+    },
+    stats: {
+      likes: 276,
+      views: 5430,
+    },
+    tags: ["Branding", "Typography", "Print"],
+  },
+];
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const handleLike = (productId: string) => {
+    console.log("Liked product:", productId);
+  };
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+  const handleBookmark = (productId: string) => {
+    console.log("Bookmarked product:", productId);
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-8">
+      <div className="mx-auto max-w-7xl">
+        <h1 className="mb-8 text-3xl font-bold text-gray-900">
+        </h1>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {MOCK_PRODUCTS.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              onLike={handleLike}
+              onBookmark={handleBookmark}
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+          ))}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </div>
     </div>
   );
 }
