@@ -13,7 +13,7 @@ const MOCK_PRODUCTS: IProduct[] = [
       name: "Hannah Smith",
       avatarUrl: "https://picsum.photos/seed/avatar1/100/100",
       isPro: true,
-      membershipType: "pro",
+      membershipType: "team",
     },
     stats: {
       likes: 1,
